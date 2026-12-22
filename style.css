@@ -9,7 +9,7 @@
   --line: #d8e2ea;
   --page-width: 940px;
   --page-padding: 32px;
-  --portrait-size: 124px;
+  --portrait-size: 140px;
   --heading-font: Georgia, "Times New Roman", serif;
   --body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
@@ -235,28 +235,47 @@ p + p {
 }
 
 .entry-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
   margin-top: 5px;
   font-size: 0.875rem;
   color: var(--muted);
 }
 
-.entry-meta > a {
-  font-weight: 650;
-}
-
-/* Expandable abstracts: native <details> works with a mouse, touch or keyboard.
-   No custom JavaScript is needed for the open/closed state. */
-.abstract-details {
+/* Publication actions share one row. The native details element spans the
+   whole grid, so its expanded abstract stays full width beneath the buttons. */
+.entry-actions {
+  --abstract-button-width: 7rem;
+  display: grid;
+  grid-template-columns: var(--abstract-button-width) max-content max-content minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
   margin-top: 10px;
 }
 
+.abstract-details {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.entry-actions > a {
+  grid-row: 1;
+  z-index: 1;
+}
+
+.entry-actions .pdf-link {
+  grid-column: 2;
+}
+
+.entry-actions .arxiv-link {
+  grid-column: 3;
+}
+
+/* Use the same outlined button style for PDF, arXiv and Abstract. */
+.entry-actions > a,
 .abstract-details summary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 36px;
   width: fit-content;
@@ -268,8 +287,13 @@ p + p {
   font-size: 0.875rem;
   font-weight: 650;
   line-height: 1.35;
+  text-decoration: none;
   list-style: none;
   cursor: pointer;
+}
+
+.abstract-details summary {
+  width: var(--abstract-button-width);
 }
 
 .abstract-details summary::-webkit-details-marker {
@@ -289,6 +313,7 @@ p + p {
   content: "−";
 }
 
+.entry-actions > a:hover,
 .abstract-details summary:hover,
 .abstract-details[open] summary {
   background: var(--header-bg);
@@ -466,7 +491,7 @@ p + p {
 @media (max-width: 540px) {
   :root {
     --page-padding: 16px;
-    --portrait-size: 92px;
+    --portrait-size: 104px;
   }
 
   .site-header {
@@ -525,6 +550,7 @@ p + p {
 }
 
 @media (pointer: coarse) {
+  .entry-actions > a,
   .abstract-details summary {
     min-height: 44px;
   }
