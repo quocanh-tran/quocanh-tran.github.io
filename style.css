@@ -1,0 +1,531 @@
+/* Lakefront design. All five pages share this stylesheet.
+   The colors, spacing and portrait size can be adjusted here. */
+:root {
+  --page-bg: #fcfdff;
+  --header-bg: #eff6fa;
+  --ink: #203142;
+  --muted: #536579;
+  --accent: #235d78;
+  --line: #d8e2ea;
+  --page-width: 940px;
+  --page-padding: 32px;
+  --portrait-size: 124px;
+  --heading-font: Georgia, "Times New Roman", serif;
+  --body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 22px;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: #8eb2c3;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 650;
+}
+
+p + p {
+  margin-top: 0.65rem;
+}
+
+/* Header and navigation */
+.site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  padding-block: 30px 20px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-photo {
+  display: block;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  object-fit: cover;
+  object-position: center;
+  flex: none;
+  border-radius: 8px;
+}
+
+.profile-info {
+  min-width: 0;
+}
+
+.profile h1,
+.site-name {
+  font-family: var(--heading-font);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.affiliation {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.contact {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  font-style: normal;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.contact-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.contact-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #cadce7;
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav a:hover {
+  background: var(--page-bg);
+  border-color: var(--accent);
+}
+
+.site-nav .cv-button {
+  min-width: 105px;
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.site-nav .cv-button:hover {
+  background: #18465d;
+  border-color: #18465d;
+}
+
+/* Homepage */
+.intro {
+  padding-block: 26px;
+}
+
+.intro p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.intro .job-market {
+  margin-top: 10px;
+  color: var(--accent);
+}
+
+.home-section {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.home-section h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.section-content {
+  min-width: 0;
+}
+
+.entry + .entry {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.entry > p {
+  margin-top: 6px;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 5px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.entry-meta > a {
+  font-weight: 650;
+}
+
+/* Expandable abstracts: native <details> works with a mouse, touch or keyboard.
+   No custom JavaScript is needed for the open/closed state. */
+.abstract-details {
+  margin-top: 10px;
+}
+
+.abstract-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  width: fit-content;
+  padding: 6px 11px;
+  border: 1px solid #cadce7;
+  border-radius: 5px;
+  color: var(--accent);
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.abstract-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.abstract-icon::before {
+  display: inline-block;
+  width: 0.85em;
+  content: "+";
+  font-size: 1.1em;
+  font-weight: 400;
+  text-align: center;
+}
+
+.abstract-details[open] .abstract-icon::before {
+  content: "−";
+}
+
+.abstract-details summary:hover,
+.abstract-details[open] summary {
+  background: var(--header-bg);
+  border-color: var(--accent);
+}
+
+.abstract {
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: var(--header-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+/* A long displayed equation can scroll inside its own line on narrow screens. */
+.abstract .katex {
+  font-size: 1.07em;
+}
+
+.abstract .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 4px;
+}
+
+.abstract .katex-html {
+  overflow-wrap: normal;
+}
+
+.related {
+  margin-top: 14px;
+}
+
+.arrow-link {
+  display: inline-block;
+  font-weight: 650;
+}
+
+.related > p {
+  margin-top: 3px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.teaching-label {
+  margin-top: 16px;
+}
+
+.section-content ul {
+  padding-left: 1.3em;
+  margin-block: 6px 0;
+}
+
+/* Secondary pages share the header and navigation, with a compact masthead. */
+.site-header--compact {
+  padding-block: 22px 18px;
+}
+
+.site-name {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.65rem;
+}
+
+.site-name:hover {
+  text-decoration: underline;
+  text-decoration-color: #8eb2c3;
+}
+
+.subpage {
+  padding-block: 26px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.subpage h1 {
+  font-size: clamp(1.8rem, 4vw, 2.25rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.subpage h2 {
+  margin-top: 26px;
+  margin-bottom: 10px;
+  font-size: 1.65rem;
+}
+
+.page-intro {
+  margin-bottom: 18px;
+}
+
+.resource-list,
+.schedule {
+  list-style: none;
+  padding-left: 0;
+  margin-block: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.resource-list > li,
+.schedule > li {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resource-list a {
+  font-weight: 600;
+}
+
+.resource-meta,
+.schedule-date {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.schedule-date {
+  font-weight: 650;
+  margin-bottom: 3px;
+}
+
+.schedule .references {
+  margin-top: 7px;
+  padding: 7px 12px;
+  border-left: 2px solid #b5cedc;
+  background: var(--header-bg);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  padding-block: 14px 30px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE LAYOUT: keep the same controls and type on smaller screens. */
+@media (max-width: 680px) {
+  :root {
+    --page-padding: 22px;
+  }
+
+  .home-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 22px;
+  }
+
+  .home-section h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --page-padding: 16px;
+    --portrait-size: 92px;
+  }
+
+  .site-header {
+    padding-block: 22px 16px;
+  }
+
+  .profile {
+    gap: 13px;
+  }
+
+  .profile h1 {
+    font-size: clamp(1.3rem, 5.8vw, 1.65rem);
+  }
+
+  .site-name {
+    font-size: 1.5rem;
+  }
+
+  .affiliation {
+    font-size: 0.875rem;
+  }
+
+  .contact {
+    font-size: 0.8125rem;
+  }
+
+  /* All five buttons remain visible in two rows, with the CV first. */
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  .site-nav a {
+    padding-inline: 4px;
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+
+  .site-nav .cv-button {
+    min-width: 0;
+  }
+
+  .site-nav a[href$="#organization"] {
+    grid-column: span 2;
+  }
+
+  .intro {
+    padding-block: 20px;
+  }
+
+  .abstract {
+    padding-inline: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .abstract-details summary {
+    min-height: 44px;
+  }
+}

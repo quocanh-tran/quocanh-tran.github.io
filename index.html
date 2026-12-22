@@ -1,97 +1,231 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta name="keywords" content="anh tran, quoc anh tran, quoc-anh tran, uic, uchicago, math">
-<title>Quoc Anh Tran - University of Chicago</title>
-<style>
-  .intro-wrap {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-  }
-  .profile-pic {
-  width: 288px;     /* 1.6x of 180px */
-  max-width: 42vw;  /* keeps it reasonable on narrower windows */
-  height: auto;
-  border-radius: 12px;
-}
-
-  body {
-    background-color: #f0f8ff; /* A pale, soft grayish-blue */
-  }
-
-/* Mobile-friendly: stack image on top */
-@media (max-width: 700px) {
-    .intro-wrap { flex-direction: column; }
-    .profile-pic { width: 240px; }
-}
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="anh tran, quoc anh tran, quoc-anh tran, uic, uchicago, math">
+  <meta name="description" content="Quoc Anh Tran, PhD student in mathematics at the University of Chicago.">
+  <title>Quoc Anh Tran - University of Chicago</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Loads the math library only when it is needed in an abstract. -->
+  <script src="abstracts.js" defer></script>
 </head>
+<body id="top">
+  <header class="site-header">
+    <div class="container">
+      <!-- PROFILE: replace imgs/profile.jpg to update the portrait.
+           Edit the name, affiliation and contact details below. -->
+      <div class="profile">
+        <img class="profile-photo" src="imgs/profile.jpg" alt="Quoc Anh Tran" width="480" height="480">
+        <div class="profile-info">
+          <h1>Quoc Anh Tran</h1>
+          <p class="affiliation">University of Chicago</p>
+          <address class="contact">
+            <div class="contact-line">
+              <svg class="contact-icon" viewBox="0 0 24 24" role="img" aria-label="Email">
+                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                <path d="m3 6 9 7 9-7"/>
+              </svg>
+              <span>quocanh (at) uchicago (dot) edu</span>
+            </div>
+            <div class="contact-line">
+              <svg class="contact-icon" viewBox="0 0 24 24" role="img" aria-label="Office">
+                <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/>
+                <circle cx="12" cy="10" r="2.8"/>
+              </svg>
+              <span>Stevanovich 015</span>
+            </div>
+          </address>
+        </div>
+      </div>
+      <!-- The CV opens a PDF in a new tab. The other links jump to sections below. -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="cv-button" href="docs/cv.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, October 2026)">CV <span aria-hidden="true">↗</span></a>
+        <a href="#papers">Papers</a>
+        <a href="#notes">Notes</a>
+        <a href="#organization">Organization</a>
+        <a href="#teaching">Teaching</a>
+      </nav>
+    </div>
+  </header>
 
-<body>
-<h1> Quoc Anh Tran</h1>
-<div class="intro-wrap">
-  <img src="imgs/artinstitute.jpg" class="profile-pic" alt="Anh Tran">
-  <div>
-    <p>
-      You might know me as Anh Tran. I am a fifth-year PhD student working with
-      <a href="https://benjamin-bakker.github.io/">Ben Bakker</a>. <b>I am on the job market this Fall 2026.</b>
-    </p>
-    <p>
-      My broad interest is Algebraic Geometry. My research so far has been on application of nonabelian Hodge theory, as well as extending known projective results to the quasi-projective setting. Some other topics I have spent time on are Hodge-theoretic moduli spaces, and positivity coming from Hodge theory.
-      <br>
-      Here is my <a href="docs/cv.pdf">CV</a> (Oct 2026).
-      <br><br>
-      <a href="pastevents.html">Some seminars/reading groups</a> I (co-)organized at UIC.
-    </p>
+  <main class="container">
+    <!-- BIOGRAPHY: update these paragraphs whenever needed. -->
+    <div class="intro">
+      <p>
+        You might know me as Anh Tran. I am a fifth-year PhD student working with
+        <a href="https://benjamin-bakker.github.io/">Ben Bakker</a>.
+      </p>
+      <p>
+        My broad interest is Algebraic Geometry. My research so far has been on application of
+        nonabelian Hodge theory, as well as extending known projective results to the quasi-projective
+        setting. Some other topics I have spent time on are Hodge-theoretic moduli spaces, and positivity
+        coming from Hodge theory.
+      </p>
+      <p class="job-market"><strong>I am on the job market this Fall 2026.</strong></p>
+    </div>
 
-    <h2>Contacts</h2>
-    <p>
-      <b>Office:</b> Stevanovich 015 
-      <br>
-      <b>Email:</b> quocanh (at) uchicago (dot) edu
-    </p>
-  </div>
-</div>
+    <!-- PAPERS: copy one <article class="entry"> ... </article> block to add a paper.
+         Edit the title, status, PDF/arXiv links and the abstract text.
+         PDF links use target="_blank" rel="noopener" to open in a new tab.
+         Write math directly as \(...\) or $...$ for inline math,
+         and \[...\] or $$...$$ for display math. Use &amp; for an ampersand in HTML. -->
+    <section class="home-section" id="papers">
+      <h2>Papers</h2>
+      <div class="section-content">
+        <article class="entry">
+          <h3>On the nilpotent residue non-abelian Hodge correspondence for higher-dimensional quasiprojective varieties</h3>
+          <div class="entry-meta">
+            <span>Submitted</span>
+            <a href="docs/NAHC%20for%20higher%20dimensions.pdf" target="_blank" rel="noopener">PDF</a>
+            <a href="https://arxiv.org/abs/2601.15553">arXiv</a>
+          </div>
+          <details class="abstract-details">
+            <summary><span class="abstract-icon" aria-hidden="true"></span>Abstract</summary>
+            <div class="abstract">
+              <p>
+                In [BBT24], the authors proved that on a projective log smooth variety \((\bar{X}, D)\)
+                there is a continuous bijection between the moduli space
+                \(M^{\mathrm{nilp}}_{\mathrm{Dol}}(\bar{X}, D)\) of logarithmic Higgs bundles with
+                nilpotent residues and the moduli space \(M^{\mathrm{nilp}}_{\mathrm{DR}}(\bar{X}, D)\)
+                of logarithmic connections with nilpotent residues. In this note, we argue that the map
+                is a homeomorphism.
+              </p>
+            </div>
+          </details>
+        </article>
 
-<h2> Papers </h2>
-<ul>
-  <li> <b> On the nilpotent residue non-abelian Hodge correspondence for higher-dimensional quasiprojective varieties </b>
-    <br> submitted (<a href="docs/NAHC for higher dimensions.pdf">pdf</a>, 
-    <a href="https://arxiv.org/abs/2601.15553">arXiv</a>)
-  </li>
-  <br>
-  <li> <b> Perverse Euler Characteristics of Hermitian Locally Symmetric Spaces </b>
-    <br> with <a href="https://sites.google.com/view/mertakdenizli/home">Mert Akdenizli</a>, preprint (<a href="docs/joint_perverse_eulerchar.pdf">pdf</a>, <a href="https://arxiv.org/abs/2609.10946">arXiv</a>)
-  </li>
-  <br>
-  <li> <b> The nonabelian Hodge correspondence for extensions on quasiprojective curves </b>
-    <br> preprint (<a href="docs/NAHC_extensions.pdf">pdf</a>, <a href="https://arxiv.org/abs/2609.26896">arXiv</a>)
-  </li>
-  <br>
-  <li><b>Rank two cohomology jump loci on projective varieties</b>
-    <br> preprint (<a href="docs/rank2jumploci.pdf">pdf</a>, <a href="https://arxiv.org/abs/2610.36251">arXiv</a>)
-  </li>
-</ul>
+        <article class="entry">
+          <h3>Perverse Euler Characteristics of Hermitian Locally Symmetric Spaces</h3>
+          <div class="entry-meta">
+            <span>With <a href="https://sites.google.com/view/mertakdenizli/home">Mert Akdenizli</a>, preprint</span>
+            <a href="docs/joint_perverse_eulerchar.pdf" target="_blank" rel="noopener">PDF</a>
+            <a href="https://arxiv.org/abs/2609.10946">arXiv</a>
+          </div>
+          <details class="abstract-details">
+            <summary><span class="abstract-icon" aria-hidden="true"></span>Abstract</summary>
+            <div class="abstract">
+              <p>
+                We prove that finite-volume locally Hermitian symmetric spaces of noncompact type have
+                nonnegative perverse Euler characteristics. To show this, we obtain a nefness result for
+                the logarithmic cotangent bundle of a smooth toroidal compactification. Combining this
+                with a positivity criterion for Euler characteristics of perverse sheaves, we deduce
+                the nonnegativity result. We further prove that the inequality is strict for perverse
+                sheaves with full support. As applications, we get nonnegativity results for perverse
+                Euler characteristics on various moduli spaces.
+              </p>
+            </div>
+          </details>
+        </article>
 
+        <article class="entry">
+          <h3>The nonabelian Hodge correspondence for extensions on quasiprojective curves</h3>
+          <div class="entry-meta">
+            <span>Preprint</span>
+            <a href="docs/NAHC_extensions.pdf" target="_blank" rel="noopener">PDF</a>
+            <a href="https://arxiv.org/abs/2609.26896">arXiv</a>
+          </div>
+          <details class="abstract-details">
+            <summary><span class="abstract-icon" aria-hidden="true"></span>Abstract</summary>
+            <div class="abstract">
+              <p>
+                Let \(\bar{X}\) be a smooth projective connected complex curve, \(D \subset \bar{X}\)
+                be a finite set of reduced points, and \(X = \bar{X} \backslash D\). We give a
+                moduli-theoretic construction of an exact equivalence between logarithmic flat bundles
+                on \((\bar{X}, D)\) with nilpotent residues and semistable logarithmic Higgs bundles of
+                degree zero with nilpotent residues. This extends the tame Simpson-Mochizuki correspondence
+                on polystable bundles.
+              </p>
+            </div>
+          </details>
+        </article>
 
-<h2> Notes </h2>
-<ul>
-  <li><a href="docs/degenerationPn.pdf">Smooth degeneration of projective space.</a> This exposition came from a project suggested by the organizers of the SLMath summer school <a href="https://www.slmath.org/summer-schools/1135">Moduli of varieties</a>.</li>
-</ul>
-<p> <a href="talknotes.html">Here</a> are some informal notes made for talks. Any originality lies in errors!
-</p>
+        <article class="entry">
+          <h3>Rank two cohomology jump loci on projective varieties</h3>
+          <div class="entry-meta">
+            <span>Preprint</span>
+            <a href="docs/rank2jumploci.pdf" target="_blank" rel="noopener">PDF</a>
+            <a href="https://arxiv.org/abs/2610.36251">arXiv</a>
+          </div>
+          <details class="abstract-details">
+            <summary><span class="abstract-icon" aria-hidden="true"></span>Abstract</summary>
+            <div class="abstract">
+              <p>
+                Let \(X\) be a smooth connected complex projective variety. We give a structure theorem
+                for irreducible components of the reduced rank two cohomology jump loci on \(X\).
+                More precisely, for such a component \(Z\), if the general point of \(Z\) is
+                projectively virtually abelian or projectively rigid, then either \(Z\) is a symmetric
+                square of an algebraic torus, or a quotient of a torus by an involution, or its
+                normalization \(Z^{\nu}\) is a torus. If the general point is neither, then either
+                \(Z^{\nu}\) is a torus, or an étale quotient of \(Q^{\nu} \times T\) where \(Q\) is
+                a fixed-determinant, fixed-inertia component of the character variety of some DM-curve.
+              </p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
 
-<h2>Teaching</h2>
-<b>Current teaching: </b> Graduate Student Lecturer for MATH 15200 - Calculus 2.
-<br>
-<b>Past teaching:</b>
-<ul>
-  <li>UIC, Fall 2025 - Spring 2026: TA for MATH 160.</li>
-	<li>UIC, Fall 2022 - Summer 2024, Spring 2025: TA for MATH 125.</li>
-	<li>UIC, Fall 2024: TA for MATH 210 - Calculus 3.</li>
-	<li>Rice University: TA for Honors Linear Algebra, Group Theory, Undergraduate Algebraic Geometry, Algorithms.</li>
-</ul>
+    <!-- NOTES: use the same entry/abstract structure for future notes. -->
+    <section class="home-section" id="notes">
+      <h2>Notes</h2>
+      <div class="section-content">
+        <article class="entry">
+          <h3>Smooth degeneration of projective space</h3>
+          <p>
+            This exposition came from a project suggested by the organizers of the SLMath summer
+            school <a href="https://www.slmath.org/summer-schools/1135">Moduli of varieties</a>.
+          </p>
+          <div class="entry-meta">
+            <a href="docs/degenerationPn.pdf" target="_blank" rel="noopener">PDF</a>
+          </div>
+          <details class="abstract-details">
+            <summary><span class="abstract-icon" aria-hidden="true"></span>Abstract</summary>
+            <div class="abstract">
+              <p>
+                The goal of this note is to give an exposition on the following fact: for a degeneration
+                of \(\mathbb{P}^n\) over a DVR such that the hyperplane divisor extends to a Cartier
+                divisor, if the special fiber is geometrically integral then it must also be
+                \(\mathbb{P}^n\).
+              </p>
+            </div>
+          </details>
+        </article>
+        <div class="related">
+          <a href="talknotes.html" class="arrow-link">Informal talk notes <span aria-hidden="true">→</span></a>
+          <p>Any originality lies in errors!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANIZATION: the full list of past events is in pastevents.html. -->
+    <section class="home-section" id="organization">
+      <h2>Organization</h2>
+      <div class="section-content">
+        <p>Some seminars and reading groups I (co-)organized at UIC.</p>
+        <p class="related"><a href="pastevents.html" class="arrow-link">Seminars and reading groups <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <!-- TEACHING: update the current course and add past courses to the list. -->
+    <section class="home-section" id="teaching">
+      <h2>Teaching</h2>
+      <div class="section-content">
+        <p><strong>Current teaching:</strong> I'm not teaching this Winter 2027.</p>
+        <p class="teaching-label"><strong>Past teaching</strong></p>
+        <ul>
+          <li>University of Chicago, Autumn 2026: Graduate Student Lecturer for MATH 152 - Calculus 2.</li>
+          <li>UIC, Fall 2025 - Spring 2026: TA for MATH 160.</li>
+          <li>UIC, Fall 2022 - Summer 2024, Spring 2025: TA for MATH 125.</li>
+          <li>UIC, Fall 2024: TA for MATH 210 - Calculus 3.</li>
+          <li>Rice University: TA for Honors Linear Algebra, Group Theory, Undergraduate Algebraic Geometry, Algorithms.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
-
 </html>
