@@ -6,7 +6,7 @@ No build step, package manager, or framework is required.
 ## Editing content
 
 - **Photo:** replace `imgs/profile.jpg` with a new image (keep the filename, or change the `src` in `index.html`). A square crop around the face and shoulders works well.
-- **CV:** replace `docs/cv.pdf`. If needed, update the date in the CV button's `aria-label` in `index.html`.
+- **CV:** replace `docs/cv.pdf`. Update the date in the CV button label and its `aria-label` in all five HTML pages.
 - **Biography, email, office and teaching:** edit the labeled sections in `index.html`.
 - **Papers and notes:** in `index.html`, copy an existing `<article class="entry">...</article>` block into the appropriate section. Change its title, status, links and abstract. Put the corresponding PDF in `docs/`.
 - **Talk notes:** edit the list in `talknotes.html`.

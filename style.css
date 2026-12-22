@@ -518,10 +518,10 @@ p + p {
     font-size: 0.8125rem;
   }
 
-  /* All five buttons remain visible in two rows, with the CV first. */
+  /* Keep all five buttons visible in two rows, with extra room for the dated CV label. */
   .site-nav {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(max-content, 1.75fr) repeat(2, minmax(0, 1fr));
     gap: 7px;
     margin-top: 16px;
   }
@@ -534,6 +534,7 @@ p + p {
 
   .site-nav .cv-button {
     min-width: 0;
+    gap: 4px;
   }
 
   .site-nav a[href$="#organization"] {
